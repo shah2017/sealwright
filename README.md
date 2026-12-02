@@ -7,6 +7,7 @@ instructions before an agent reads them.
 [![CI](https://github.com/shah2017/sealwright/actions/workflows/ci.yml/badge.svg)](https://github.com/shah2017/sealwright/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
+[![PyPI](https://img.shields.io/pypi/v/sealwright)](https://pypi.org/project/sealwright/)
 ![Status](https://img.shields.io/badge/status-alpha-lightgrey)
 
 ---
@@ -63,7 +64,7 @@ FINDINGS
 ## Install
 
 ```bash
-pip install git+https://github.com/shah2017/sealwright
+pip install sealwright
 ```
 
 Python 3.10+, one runtime dependency (`cryptography`).

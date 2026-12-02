@@ -31,7 +31,7 @@ Findings then appear under **Security → Code scanning**, attached to the files
 ## Any CI system
 
 ```bash
-pip install git+https://github.com/shah2017/sealwright
+pip install sealwright
 sealwright check --format sarif -o sealwright.sarif   # or --format json
 ```
 

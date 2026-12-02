@@ -6,7 +6,7 @@ description: Lock, verify and scan the extensions AI agents load (MCP servers an
 # Sealwright
 
 `sealwright` is a CLI that keeps a signed lockfile of agent extensions and reports drift and risky
-content. If it is missing, install it with `pip install git+https://github.com/shah2017/sealwright`.
+content. If it is missing, install it with `pip install sealwright`.
 
 ## Ground rules
 

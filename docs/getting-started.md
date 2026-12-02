@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-pip install git+https://github.com/shah2017/sealwright
+pip install sealwright
 sealwright --version
 ```
 

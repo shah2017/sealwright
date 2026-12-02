@@ -38,7 +38,7 @@ runs:
         fi
         echo "SW_EXIT=$code" >> "$GITHUB_ENV"
     - if: ${{ inputs.sarif != '' }}
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ inputs.sarif }}
         category: sealwright

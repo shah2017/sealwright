@@ -212,6 +212,12 @@ def cmd_hook(args) -> int:
     return run_hook(args.project)
 
 
+def cmd_doctor(args) -> int:
+    from .doctor import run
+
+    return run(args.project, args.json)
+
+
 def cmd_rules(args) -> int:
     from .scan import RULES
 
@@ -288,6 +294,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_hook)
 
     sub.add_parser("rules", help="list scanner rules").set_defaults(fn=cmd_rules)
+
+    s = sub.add_parser("doctor", help="print de-identified diagnostics to paste into a bug report")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_doctor)
     return p
 
 

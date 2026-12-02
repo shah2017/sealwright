@@ -163,6 +163,18 @@ cannot quietly "approve" its own extension.
 - Rules are heuristics. They point a reviewer at something worth reading; they do not prove intent.
 - Unpinned launchers are flagged, not frozen. Pin versions (and container digests) to close that gap.
 
+## Reporting problems
+
+Found a bug, or Sealwright got a result wrong? [Open an issue](https://github.com/shah2017/sealwright/issues/new/choose)
+and include the output of:
+
+```bash
+sealwright doctor
+```
+
+It prints versions, platform and configuration health with paths, your user name and secrets removed,
+so it is safe to paste. Report security vulnerabilities privately instead; see [SECURITY.md](SECURITY.md).
+
 ## Security
 
 Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).

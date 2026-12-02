@@ -26,3 +26,9 @@
 | 0 | Matches the lock, nothing at or above `fail_on` |
 | 2 | Error |
 | 3 | Drift, findings at or above `fail_on`, missing lock, or a failed signature check |
+
+## Diagnostics
+
+`sealwright doctor` (or `--json`) prints versions, source health, lock and signature status, and
+inventory and finding counts, with paths, user name and secrets removed. Paste it into bug reports.
+It never prints extension contents or evidence, and never probes servers.

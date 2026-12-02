@@ -1,0 +1,19 @@
+# .github/workflows/agent-extensions.yml
+name: agent-extensions
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  sealwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shah2017/sealwright@main
+        with:
+          args: check
+          sarif: sealwright.sarif

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "sources": [
+    {"kind": "mcp-config", "path": ".mcp.json", "optional": true},
+    {"kind": "mcp-config", "path": ".vscode/mcp.json", "optional": true},
+    {"kind": "skills-dir", "path": ".agents/skills", "optional": true},
+    {"kind": "hooks-config", "path": ".agents/settings.json", "optional": true},
+    {"kind": "file", "path": "AGENTS.md", "optional": true}
+  ],
+  "trusted_keys": [],
+  "fail_on": "high",
+  "ignore_rules": [],
+  "ignore_findings": [],
+  "probe": false,
+  "probe_timeout": 20
+}

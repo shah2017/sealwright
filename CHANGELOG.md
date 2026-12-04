@@ -16,6 +16,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Every third-party GitHub Action in CI, release and the published action is pinned to a full commit
   SHA (updated weekly by Dependabot).
 - Development status is now Beta.
+- `sealwright scan` works in projects without `sealwright.json`: it scans the default sources and
+  writes nothing. Previously the no-lock pre-commit hook failed in fresh repositories.
 - The GitHub Action installs the release it is referenced at (`@v0.1.3` installs v0.1.3) instead of
   `main`. Pass `version` to override.
 

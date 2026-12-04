@@ -48,3 +48,15 @@ def test_hook_config_shape():
 def test_safe_term():
     out = safe_term("a" + chr(27) + "[2Kb" + chr(0x202E) + "c")
     assert chr(27) not in out and chr(0x202E) not in out
+
+
+def test_scan_works_without_init_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert main(["scan"]) == EXIT_OK
+    assert "no sealwright.json found; scanning default sources" in capsys.readouterr().err
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_scan_with_explicit_missing_project_still_errors(tmp_path, capsys):
+    assert main(["--project", str(tmp_path / "nope"), "scan"]) == 2
+    assert "cannot read" in capsys.readouterr().err

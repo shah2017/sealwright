@@ -85,7 +85,15 @@ def cmd_sources(args) -> int:
 
 
 def cmd_scan(args) -> int:
-    project = _project(args)
+    try:
+        project = _project(args)
+    except ConfigError:
+        if getattr(args, "project", None):
+            raise
+        # `scan` never consults a lock, so it also works in a project that was never
+        # initialised: use the default sources, without writing anything.
+        project = Project(Path.cwd().resolve(), Config())
+        print(f"sealwright: no {CONFIG_NAME} found; scanning default sources", file=sys.stderr)
     exts, warnings = inventory(project, do_probe=args.probe)
     from .engine import _filter
 

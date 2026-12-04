@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: shah2017/sealwright@main
+      - uses: shah2017/sealwright@v0.1.3  # installs this exact release
         with:
           args: check
           sarif: sealwright.sarif

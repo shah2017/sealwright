@@ -1,0 +1,14 @@
+- id: sealwright
+  name: sealwright (verify AI agent extensions against the lock)
+  description: Fail when MCP servers, skills, hooks or plugins drift from sealwright.lock or contain hidden instructions.
+  entry: sealwright check
+  language: python
+  pass_filenames: false
+  always_run: true
+- id: sealwright-scan
+  name: sealwright scan (no lock required)
+  description: Scan agent extensions for hidden instructions, unpinned launchers and inline secrets.
+  entry: sealwright scan
+  language: python
+  pass_filenames: false
+  always_run: true

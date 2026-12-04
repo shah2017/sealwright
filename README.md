@@ -8,7 +8,8 @@ instructions before an agent reads them.
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 [![PyPI](https://img.shields.io/pypi/v/sealwright)](https://pypi.org/project/sealwright/)
-![Status](https://img.shields.io/badge/status-alpha-lightgrey)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shah2017/sealwright/badge)](https://scorecard.dev/viewer/?uri=github.com/shah2017/sealwright)
+![Status](https://img.shields.io/badge/status-beta-blue)
 
 ---
 
@@ -95,7 +96,24 @@ sealwright approve skill:pdf-tools   # accept one reviewed change
 | **Your terminal** | `sealwright check` |
 | **CI** | Fails the build when agent configuration drifts. SARIF output shows findings in GitHub code scanning. A reusable GitHub Action is included. See [docs/ci.md](docs/ci.md). |
 | **Agent session start** | `sealwright hook` warns before a changed extension's instructions are loaded. See [docs/hooks.md](docs/hooks.md). |
+| **pre-commit** | Hook ids `sealwright` (verify against the lock) and `sealwright-scan` (no lock needed), snippet below |
 | **Agent skill** | [`skills/sealwright`](skills/sealwright/SKILL.md) teaches an agent to run the checks for you |
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/shah2017/sealwright
+    rev: v0.1.3
+    hooks:
+      - id: sealwright
+```
+
+```yaml
+# GitHub Actions: installs exactly the release you reference
+- uses: shah2017/sealwright@v0.1.3
+  with:
+    sarif: sealwright.sarif
+```
 
 ## What it covers
 

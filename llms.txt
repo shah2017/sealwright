@@ -1,0 +1,25 @@
+# Sealwright
+
+> A signed lockfile for the extensions AI agents load: MCP servers (including their live tool descriptions), skills, hooks, plugins and instruction files. Detects rug pulls (tool descriptions changing behind an unchanged config), hidden instructions, unpinned launchers and inline secrets. Outputs text, JSON or SARIF; runs as a CLI, pre-commit hook, GitHub Action or session-start hook. Install: pip install sealwright.
+
+- Use when you need to pin and verify what an AI coding agent loads, or catch a malicious MCP server or skill.
+- `sealwright lock` approves the current state; `sealwright check` exits 3 on drift or findings; `sealwright rules` lists all rules.
+- Live probing (`--probe`) fetches MCP tools/list over stdio or streamable HTTP with size and time limits.
+- pre-commit: repo https://github.com/shah2017/sealwright, hook id `sealwright` or `sealwright-scan`.
+
+## Docs
+
+- [Getting started](https://github.com/shah2017/sealwright/blob/main/docs/getting-started.md)
+- [Rules](https://github.com/shah2017/sealwright/blob/main/docs/rules.md)
+- [Lockfile format](https://github.com/shah2017/sealwright/blob/main/docs/lockfile-format.md)
+- [CI and GitHub Action](https://github.com/shah2017/sealwright/blob/main/docs/ci.md)
+- [Agent hooks](https://github.com/shah2017/sealwright/blob/main/docs/hooks.md)
+- [Configuration](https://github.com/shah2017/sealwright/blob/main/docs/configuration.md)
+- [Threat model](https://github.com/shah2017/sealwright/blob/main/docs/threat-model.md)
+- [FAQ](https://github.com/shah2017/sealwright/blob/main/docs/faq.md)
+
+## Optional
+
+- [Changelog](https://github.com/shah2017/sealwright/blob/main/CHANGELOG.md)
+- [Security policy](https://github.com/shah2017/sealwright/blob/main/SECURITY.md)
+- [PyPI](https://pypi.org/project/sealwright/)

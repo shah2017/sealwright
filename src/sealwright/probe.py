@@ -82,25 +82,33 @@ def _probe_stdio(command: str, args: list[str], env: dict[str, str], cwd: str | 
         )
     except OSError as exc:
         raise ProbeError(f"cannot start {command!r}: {exc}") from exc
-    lines: queue.Queue[bytes | None] = queue.Queue()
+    lines: queue.Queue[bytes | ProbeError | None] = queue.Queue()
+    stdout, stdin = proc.stdout, proc.stdin
+    if stdout is None or stdin is None:  # pragma: no cover - both are PIPE above
+        proc.kill()
+        raise ProbeError("could not open pipes to the server")
 
     def reader() -> None:
-        assert proc.stdout is not None
+        # readline() is bounded: a server that streams one endless line without
+        # a newline must not be able to exhaust memory.
         total = 0
-        for line in iter(proc.stdout.readline, b""):
+        while True:
+            line = stdout.readline(MAX_RESPONSE_BYTES + 1 - total)
+            if not line:
+                lines.put(None)
+                return
             total += len(line)
             if total > MAX_RESPONSE_BYTES:
-                break
+                lines.put(ProbeError("server output exceeded the size limit"))
+                return
             lines.put(line)
-        lines.put(None)
 
     threading.Thread(target=reader, daemon=True).start()
     deadline = time.monotonic() + timeout
 
     def send(msg: dict) -> None:
-        assert proc.stdin is not None
-        proc.stdin.write(json.dumps(msg).encode("utf-8") + b"\n")
-        proc.stdin.flush()
+        stdin.write(json.dumps(msg).encode("utf-8") + b"\n")
+        stdin.flush()
 
     def wait_for(msg_id: int) -> dict:
         while True:
@@ -113,6 +121,8 @@ def _probe_stdio(command: str, args: list[str], env: dict[str, str], cwd: str | 
                 raise ProbeError("timed out waiting for the server") from None
             if line is None:
                 raise ProbeError("server exited before answering")
+            if isinstance(line, ProbeError):
+                raise line
             try:
                 msg = json.loads(line)
             except ValueError:

@@ -3,6 +3,22 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-03
+
+### Security
+
+- Live probing (`--probe`) now reads MCP server output with a bounded line length. Previously a hostile
+  server that streamed one endless line without a newline could make the probe use unbounded memory;
+  it is now cut off at the 8 MB response limit with a clear error.
+
+### Added
+
+- Failure-mode tests for probing: a hostile test server that floods, stalls, crashes, returns errors,
+  prints noise or paginates forever, plus HTTP transport tests (JSON and SSE responses, refused
+  redirects, size cap, connection refused) against a real local server.
+- CI `security` job: Bandit (medium and above fail the build), a secret scan against a reviewed
+  baseline, and a branch-coverage floor.
+
 ## [0.1.1] - 2026-12-02
 
 ### Added

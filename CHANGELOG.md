@@ -3,6 +3,14 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.4] - 2026-12-04
+
+### Changed
+
+- The GitHub Action is now named "Sealwright Extension Lock" so it can be listed on the GitHub Marketplace
+  (Marketplace names cannot match an existing GitHub account). Usage is unchanged.
+- CI validates the Action and pre-commit hook metadata.
+
 ## [0.1.3] - 2026-12-04
 
 ### Added

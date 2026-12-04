@@ -1,4 +1,4 @@
-name: Sealwright
+name: Sealwright Extension Lock
 description: Lock, verify and scan AI agent extensions (MCP servers, skills, hooks, plugins).
 branding:
   icon: lock
@@ -13,7 +13,7 @@ inputs:
   version:
     description: >-
       Git ref of sealwright to install. Defaults to the ref this action is used at
-      (for example uses: shah2017/sealwright@v0.1.3 installs v0.1.3).
+      (for example uses: shah2017/sealwright@v0.1.4 installs v0.1.4).
     default: ""
 runs:
   using: composite

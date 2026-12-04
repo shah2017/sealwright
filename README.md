@@ -103,14 +103,14 @@ sealwright approve skill:pdf-tools   # accept one reviewed change
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/shah2017/sealwright
-    rev: v0.1.3
+    rev: v0.1.4
     hooks:
       - id: sealwright
 ```
 
 ```yaml
 # GitHub Actions: installs exactly the release you reference
-- uses: shah2017/sealwright@v0.1.3
+- uses: shah2017/sealwright@v0.1.4
   with:
     sarif: sealwright.sarif
 ```
